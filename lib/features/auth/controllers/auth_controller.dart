@@ -23,7 +23,7 @@ class AuthController extends BaseController {
   final isNewUser = false.obs;
 
   Future<void> sendOtp() async {
-    final error = AppValidators.phone(phoneController.text);
+    /* final error = AppValidators.phone(phoneController.text);
     if (error != null) {
       AppSnackBar.error(error);
       return;
@@ -34,8 +34,10 @@ class AuthController extends BaseController {
       return true;
     });
     if (ok == true) {
-      Get.toNamed(AppRoutes.otp);
-    }
+      
+    } */
+    await Future.delayed(const Duration(seconds: 3));
+    Get.toNamed(AppRoutes.otp);
   }
 
   Future<void> verifyOtp() async {
@@ -46,7 +48,7 @@ class AuthController extends BaseController {
     }
 
     await safeCall(() async {
-      final res = await _repo.verifyOtp(
+      /* final res = await _repo.verifyOtp(
         phone: phoneController.text.trim(),
         otp: otpController.text.trim(),
       );
@@ -64,7 +66,9 @@ class AuthController extends BaseController {
         isNewUser.value = true;
       } else {
         Get.offAllNamed(AppRoutes.main);
-      }
+      } */
+      await Future.delayed(const Duration(seconds: 3));
+      Get.offAllNamed(AppRoutes.main);
     });
   }
 

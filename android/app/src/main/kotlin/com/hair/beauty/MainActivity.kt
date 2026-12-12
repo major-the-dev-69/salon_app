@@ -1,4 +1,4 @@
-package com.go.services
+package com.hair.beauty
 
 import io.flutter.embedding.android.FlutterActivity
 

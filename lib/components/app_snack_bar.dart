@@ -275,7 +275,6 @@ class CustomSnackBar {
   }
 }
 
-
 abstract class AppSnackBar {
   static void success(String message) =>
       CustomSnackBar.showSuccess(message: message);

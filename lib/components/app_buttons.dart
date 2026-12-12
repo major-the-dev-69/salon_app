@@ -8,6 +8,7 @@ class AppButton extends StatelessWidget {
     this.isLoading = false,
     this.isOutlined = false,
     this.icon,
+    this.borderRadius = 8.0,
   });
 
   final String title;
@@ -15,10 +16,14 @@ class AppButton extends StatelessWidget {
   final bool isLoading;
   final bool isOutlined;
   final Widget? icon;
+  final double borderRadius;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(borderRadius.clamp(0.0, 8.0)),
+    );
 
     VoidCallback? effectiveOnTap;
     if (isLoading == false) {
@@ -49,9 +54,17 @@ class AppButton extends StatelessWidget {
     }
 
     if (isOutlined) {
-      return OutlinedButton(onPressed: effectiveOnTap, child: child);
+      return OutlinedButton(
+        onPressed: effectiveOnTap,
+        style: OutlinedButton.styleFrom(shape: shape),
+        child: child,
+      );
     }
 
-    return ElevatedButton(onPressed: effectiveOnTap, child: child);
+    return ElevatedButton(
+      onPressed: effectiveOnTap,
+      style: ElevatedButton.styleFrom(shape: shape),
+      child: child,
+    );
   }
 }

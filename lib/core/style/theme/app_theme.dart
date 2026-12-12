@@ -95,18 +95,9 @@ abstract class AppTheme {
         fontWeight: FontWeight.w600,
         color: textColor,
       ),
-      bodyLarge: TextStyle(
-        fontSize: AppDimens.sp(15),
-        color: textColor,
-      ),
-      bodyMedium: TextStyle(
-        fontSize: AppDimens.sp(14),
-        color: subTextColor,
-      ),
-      bodySmall: TextStyle(
-        fontSize: AppDimens.sp(12),
-        color: subTextColor,
-      ),
+      bodyLarge: TextStyle(fontSize: AppDimens.sp(15), color: textColor),
+      bodyMedium: TextStyle(fontSize: AppDimens.sp(14), color: subTextColor),
+      bodySmall: TextStyle(fontSize: AppDimens.sp(12), color: subTextColor),
     );
   }
 }
