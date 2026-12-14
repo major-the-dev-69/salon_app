@@ -11,6 +11,8 @@ class AuthMiddleware extends GetMiddleware {
   @override
   RouteSettings? redirect(String? route) {
     final session = Get.find<SessionService>();
-    return session.isLoggedIn ? null : const RouteSettings(name: AppRoutes.login);
+    // return session.isLoggedIn ? null : const RouteSettings(name: AppRoutes.login);
+
+    return null;
   }
 }

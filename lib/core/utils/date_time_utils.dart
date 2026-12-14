@@ -2,7 +2,10 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 abstract class DateTimeUtils {
-  static String get _localeCode => Get.locale?.toString() ?? 'en_US';
+  static String get _localeCode {
+    final code = Get.locale?.toString() ?? 'en_US';
+    return DateFormat.localeExists(code) ? code : 'en_US';
+  }
 
   static String formatDate(DateTime date, {String pattern = 'dd MMM yyyy'}) {
     return DateFormat(pattern, _localeCode).format(date);

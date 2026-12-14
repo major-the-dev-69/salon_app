@@ -16,4 +16,31 @@ abstract class AppAssets {
   static const IconData mobileIcon = IconsaxPlusBold.mobile;
   static const IconData shieldTickIcon = IconsaxPlusBold.shield_tick;
   static const IconData arrowRightIcon = IconsaxPlusBold.arrow_right_3;
+  static const IconData arrowLeftIcon = IconsaxPlusBold.arrow_left_2;
+  static const IconData lockIcon = IconsaxPlusBold.lock;
+  static const IconData userIcon = IconsaxPlusBold.user;
+  static const IconData bagIcon = IconsaxPlusBold.bag_2;
+  static const IconData searchIcon = IconsaxPlusBold.search_normal_1;
+  static const IconData starIcon = IconsaxPlusBold.star_1;
+  static const IconData clockIcon = IconsaxPlusBold.clock;
+  static const IconData locationIcon = IconsaxPlusBold.location;
+  static const IconData awardIcon = IconsaxPlusBold.award;
+  static const IconData giftIcon = IconsaxPlusBold.gift;
+  static const IconData verifyIcon = IconsaxPlusBold.verify;
+  static const IconData tickCircleIcon = IconsaxPlusBold.tick_circle;
+  static const IconData homeIcon = IconsaxPlusBold.home_2;
+  static const IconData shopIcon = IconsaxPlusBold.shop;
+  static const IconData calendarIcon = IconsaxPlusBold.calendar_1;
+  static const IconData heartIcon = IconsaxPlusBold.heart;
+  static const IconData globalIcon = IconsaxPlusBold.global;
+  static const IconData moonIcon = IconsaxPlusBold.moon;
+  static const IconData logoutIcon = IconsaxPlusBold.logout_1;
+  static const IconData discountIcon = IconsaxPlusBold.discount_shape;
+
+  // Outline Icons (iconsax_plus linear)
+  static const IconData homeOutlineIcon = IconsaxPlusLinear.home_2;
+  static const IconData scissorOutlineIcon = IconsaxPlusLinear.scissor;
+  static const IconData calendarOutlineIcon = IconsaxPlusLinear.calendar_1;
+  static const IconData giftOutlineIcon = IconsaxPlusLinear.gift;
+  static const IconData userOutlineIcon = IconsaxPlusLinear.user;
 }

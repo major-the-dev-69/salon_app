@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../components/app_buttons.dart';
+import '../components/app_image_view.dart';
 import '../components/app_scaffold.dart';
 import '../components/app_state_widgets.dart';
 import '../components/app_text_fields.dart';
@@ -102,6 +103,22 @@ abstract class BaseView<T extends BaseController> extends GetView<T> {
       }
     }
     return null;
+  }
+
+  Widget baseImage(
+    dynamic source, {
+    double? width,
+    double? height,
+    double radius = 8.0,
+    BoxFit fit = BoxFit.cover,
+  }) {
+    return AppImageView(
+      source: source,
+      width: width,
+      height: height,
+      radius: radius,
+      fit: fit,
+    );
   }
 
   // 1. BottomSheetDecoration

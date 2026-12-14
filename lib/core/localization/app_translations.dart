@@ -5,8 +5,7 @@ import 'hi_in.dart';
 
 class AppTranslations extends Translations {
   @override
-  Map<String, Map<String, String>> get keys => {
-        'en_US': enUS,
-        'hi_IN': hiIN,
-      };
+  Map<String, Map<String, String>> get keys {
+    return {'en_US': enUS, 'hi_IN': hiIN};
+  }
 }

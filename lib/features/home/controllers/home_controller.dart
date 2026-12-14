@@ -18,6 +18,7 @@ abstract class HomeController extends BaseController {
   final HomeRepository repo;
 
   final currentNavIndex = 0.obs;
+  final pageController = PageController();
   final selectedGender = Gender.women.obs;
   final orderType = OrderType.salon.obs;
   final searchController = TextEditingController();
@@ -43,8 +44,27 @@ abstract class HomeController extends BaseController {
     loadHome();
   }
 
+  void onNavTap(int index) {
+    if (currentNavIndex.value == index) return;
+    currentNavIndex.value = index;
+    if (pageController.hasClients) {
+      pageController.animateToPage(
+        index,
+        duration: const Duration(milliseconds: 320),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  void onPageChanged(int index) {
+    if (currentNavIndex.value != index) {
+      currentNavIndex.value = index;
+    }
+  }
+
   @override
   void onClose() {
+    pageController.dispose();
     searchController.dispose();
     super.onClose();
   }

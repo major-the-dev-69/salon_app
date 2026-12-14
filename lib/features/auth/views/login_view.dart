@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../base/base_widget.dart';
-import '../../../core/style/color/app_color.dart';
 import '../../../core/utils/app_assets.dart';
 import '../../../core/utils/app_dimens.dart';
 import '../controllers/auth_controller.dart';
@@ -48,16 +47,18 @@ class LoginView extends BaseView<AuthController> {
 
   Widget _buildHeroHeader(BuildContext context) {
     final topPadding = MediaQuery.paddingOf(context).top;
+    final deepPrimary = Color.lerp(colorScheme.primary, colorScheme.shadow, 0.45)!;
+    final deepestPrimary = Color.lerp(colorScheme.primary, colorScheme.shadow, 0.72)!;
 
     return Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(24.dp, topPadding + 28.dp, 24.dp, 52.dp),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColor.primary, AppColor.primaryDark, AppColor.darkBg],
-          stops: [0.0, 0.65, 1.0],
+          colors: [colorScheme.primary, deepPrimary, deepestPrimary],
+          stops: const [0.0, 0.65, 1.0],
         ),
       ),
       child: Stack(
@@ -66,8 +67,8 @@ class LoginView extends BaseView<AuthController> {
           Positioned.fill(
             child: CustomPaint(
               painter: _LoginPatternPainter(
-                goldColor: AppColor.secondary,
-                accentColor: AppColor.accent,
+                goldColor: colorScheme.secondary,
+                accentColor: colorScheme.tertiary,
               ),
             ),
           ),
@@ -79,20 +80,20 @@ class LoginView extends BaseView<AuthController> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8.dp),
                   border: Border.all(
-                    color: AppColor.secondary.withValues(alpha: 0.65),
-                    width: 1.4,
+                    color: colorScheme.secondary.withValues(alpha: 0.65),
+                    width: 1.4.dp,
                   ),
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      AppColor.secondary.withValues(alpha: 0.18),
-                      AppColor.primaryDark.withValues(alpha: 0.75),
+                      colorScheme.secondary.withValues(alpha: 0.18),
+                      deepPrimary.withValues(alpha: 0.75),
                     ],
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColor.secondary.withValues(alpha: 0.18),
+                      color: colorScheme.secondary.withValues(alpha: 0.18),
                       blurRadius: 24.dp,
                       spreadRadius: 2.dp,
                     ),
@@ -113,7 +114,7 @@ class LoginView extends BaseView<AuthController> {
                   fontSize: 24.sp,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.8,
-                  color: AppColor.darkText,
+                  color: colorScheme.onPrimary,
                 ),
               ),
               SizedBox(height: 6.dp),
@@ -123,7 +124,7 @@ class LoginView extends BaseView<AuthController> {
                   baseIcon(
                         AppAssets.sparkleIcon,
                         size: 14.dp,
-                        color: AppColor.secondary,
+                        color: colorScheme.secondary,
                       ) ??
                       const SizedBox.shrink(),
                   SizedBox(width: 6.dp),
@@ -131,7 +132,7 @@ class LoginView extends BaseView<AuthController> {
                     'Signature Salon & Care',
                     style: textTheme.bodySmall?.copyWith(
                       fontSize: 12.sp,
-                      color: AppColor.secondary,
+                      color: colorScheme.secondary,
                       letterSpacing: 0.6,
                       fontWeight: FontWeight.w500,
                     ),
@@ -140,7 +141,7 @@ class LoginView extends BaseView<AuthController> {
                   baseIcon(
                         AppAssets.sparkleIcon,
                         size: 14.dp,
-                        color: AppColor.secondary,
+                        color: colorScheme.secondary,
                       ) ??
                       const SizedBox.shrink(),
                 ],
@@ -153,15 +154,14 @@ class LoginView extends BaseView<AuthController> {
   }
 
   Widget _buildLoginCard(bool isDark) {
-    final cardBg = isDark ? AppColor.darkSurface : AppColor.lightSurface;
     final borderColor = isDark
-        ? AppColor.secondary.withValues(alpha: 0.22)
+        ? colorScheme.secondary.withValues(alpha: 0.22)
         : colorScheme.outlineVariant.withValues(alpha: 0.75);
 
     return Container(
       padding: EdgeInsets.all(20.dp),
       decoration: BoxDecoration(
-        color: cardBg,
+        color: theme.cardColor,
         borderRadius: BorderRadius.circular(8.dp),
         border: Border.all(color: borderColor, width: 1.0),
         boxShadow: [
@@ -242,10 +242,8 @@ class LoginView extends BaseView<AuthController> {
               maxLength: 10,
               textInputAction: TextInputAction.done,
               borderRadius: 8.dp,
-              fillColor: isDark
-                  ? AppColor.darkBg.withValues(alpha: 0.65)
-                  : AppColor.lightBg,
-              focusedBorderColor: AppColor.secondary,
+              fillColor: theme.scaffoldBackgroundColor,
+              focusedBorderColor: colorScheme.secondary,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               onSubmitted: (_) {
                 if (!controller.isLoading.value) {
@@ -338,7 +336,7 @@ class LoginView extends BaseView<AuthController> {
           baseIcon(
                 AppAssets.shieldTickIcon,
                 size: 16.dp,
-                color: AppColor.success,
+                color: colorScheme.primary,
               ) ??
               const SizedBox.shrink(),
           SizedBox(width: 6.dp),

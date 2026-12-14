@@ -3,8 +3,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../app/app_routes.dart';
 import '../../../base/base_controller.dart';
-import '../../../services/app_update_service.dart';
-import '../../../services/session_service.dart';
 
 class SplashController extends BaseController {
   final appVersion = "1.0.0".obs;

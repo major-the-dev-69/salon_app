@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import '../core/localization/localization_service.dart';
 import '../core/network/api_services.dart';
@@ -14,6 +15,7 @@ import '../services/theme_service.dart';
 
 Future<void> initApp() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting();
   await GetStorage.init();
 
   // ---- Permanent core services ----

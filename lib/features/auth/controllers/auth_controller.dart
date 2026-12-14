@@ -6,9 +6,7 @@ import '../../../base/base_controller.dart';
 import '../../../components/app_snack_bar.dart';
 import '../../../core/config/app_enums.dart';
 import '../../../core/utils/app_validators.dart';
-import '../../../services/location_service.dart';
 import '../../../services/session_service.dart';
-import '../models/user_model.dart';
 import '../repository/auth_repository.dart';
 
 class AuthController extends BaseController {
