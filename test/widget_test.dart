@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
-import 'package:go_service/core/localization/app_translations.dart';
-import 'package:go_service/core/style/theme/app_theme.dart';
+import 'package:salon_app/core/localization/app_translations.dart';
+import 'package:salon_app/core/style/theme/app_theme.dart';
 
 void main() {
   testWidgets('AppTheme and AppTranslations smoke test', (tester) async {
@@ -12,9 +12,7 @@ void main() {
         darkTheme: AppTheme.dark,
         translations: AppTranslations(),
         locale: const Locale('en', 'US'),
-        home: Builder(
-          builder: (_) => Scaffold(body: Text('book_now'.tr)),
-        ),
+        home: Builder(builder: (_) => Scaffold(body: Text('book_now'.tr))),
       ),
     );
 

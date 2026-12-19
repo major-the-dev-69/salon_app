@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
-import 'package:go_service/core/config/app_enums.dart';
-import 'package:go_service/features/cart/controllers/cart_controller.dart';
-import 'package:go_service/features/cart/repository/cart_repository.dart';
-import 'package:go_service/features/services/models/service_model.dart';
-import 'package:go_service/services/salon_context_service.dart';
+import 'package:salon_app/core/config/app_enums.dart';
+import 'package:salon_app/features/cart/controllers/cart_controller.dart';
+import 'package:salon_app/features/cart/repository/cart_repository.dart';
+import 'package:salon_app/features/services/models/service_model.dart';
+import 'package:salon_app/services/salon_context_service.dart';
 
 void main() {
   setUp(() {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_service/core/utils/location_utils.dart';
+import 'package:salon_app/core/utils/location_utils.dart';
 
 void main() {
   group('LocationUtils', () {

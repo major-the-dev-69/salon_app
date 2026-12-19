@@ -1,4 +1,4 @@
-# Salon User App (`go_service`)
+# Salon User App (`salon_app`)
 
 Flutter + GetX customer application for the Salon Platform. This repository contains **only the User App** (it does not include the Salon Manager App's Owner/Shop or Worker modules).
 
