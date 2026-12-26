@@ -11,10 +11,21 @@ class LocalizationService extends GetxService {
   static Locale get initialLocale {
     final code = GetStorage().read<String>(_key);
     if (code == null || !code.contains('_')) {
-      return Get.deviceLocale ?? fallbackLocale;
+      final device = Get.deviceLocale;
+      if (device != null) {
+        final match = supportedLocales.firstWhereOrNull(
+          (l) => l.languageCode == device.languageCode,
+        );
+        if (match != null) return match;
+      }
+      return fallbackLocale;
     }
     final parts = code.split('_');
-    return Locale(parts[0], parts[1]);
+    final saved = Locale(parts[0], parts[1]);
+    return supportedLocales.firstWhereOrNull(
+          (l) => l.languageCode == saved.languageCode,
+        ) ??
+        fallbackLocale;
   }
 
   void changeLocale(Locale locale) {

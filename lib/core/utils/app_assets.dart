@@ -36,6 +36,18 @@ abstract class AppAssets {
   static const IconData moonIcon = IconsaxPlusBold.moon;
   static const IconData logoutIcon = IconsaxPlusBold.logout_1;
   static const IconData discountIcon = IconsaxPlusBold.discount_shape;
+  static const IconData timerIcon = IconsaxPlusBold.timer_1;
+  static const IconData dropIcon = IconsaxPlusBold.drop;
+  static const IconData galleryIcon = IconsaxPlusBold.gallery;
+  static const IconData messageIcon = IconsaxPlusBold.message_text_1;
+  static const IconData flashIcon = IconsaxPlusBold.flash_1;
+  static const IconData sunIcon = IconsaxPlusBold.sun_1;
+  static const IconData monitorIcon = IconsaxPlusBold.monitor;
+  static const IconData headphoneIcon = IconsaxPlusBold.headphone;
+  static const IconData notificationIcon = IconsaxPlusBold.notification;
+  static const IconData settingIcon = IconsaxPlusBold.setting_2;
+  static const IconData dangerIcon = IconsaxPlusBold.danger;
+  static const IconData gpsIcon = IconsaxPlusBold.gps;
 
   // Outline Icons (iconsax_plus linear)
   static const IconData homeOutlineIcon = IconsaxPlusLinear.home_2;
@@ -43,4 +55,13 @@ abstract class AppAssets {
   static const IconData calendarOutlineIcon = IconsaxPlusLinear.calendar_1;
   static const IconData giftOutlineIcon = IconsaxPlusLinear.gift;
   static const IconData userOutlineIcon = IconsaxPlusLinear.user;
+  static const IconData heartOutlineIcon = IconsaxPlusLinear.heart;
+  static const IconData starOutlineIcon = IconsaxPlusLinear.star_1;
+  static const IconData shareIcon = IconsaxPlusLinear.share;
+  static const IconData addIcon = IconsaxPlusLinear.add;
+  static const IconData minusIcon = IconsaxPlusLinear.minus;
+  static const IconData infoCircleIcon = IconsaxPlusLinear.info_circle;
+  static const IconData trashIcon = IconsaxPlusLinear.trash;
+  static const IconData closeCircleIcon = IconsaxPlusLinear.close_circle;
+  static const IconData refreshIcon = IconsaxPlusLinear.refresh;
 }

@@ -79,9 +79,7 @@ class HomeView extends BaseView<HomeController> {
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
-          SliverToBoxAdapter(
-            child: _buildSingleSalonHeader(context, c, cart),
-          ),
+          SliverToBoxAdapter(child: _buildSingleSalonHeader(context, c, cart)),
           SliverPadding(
             padding: EdgeInsets.fromLTRB(16.dp, 16.dp, 16.dp, 28.dp),
             sliver: SliverList(
@@ -130,9 +128,7 @@ class HomeView extends BaseView<HomeController> {
                 ],
                 if (c.topProfessionals.isNotEmpty) ...[
                   SizedBox(height: 24.dp),
-                  _buildSectionHeader(
-                    title: 'top_professionals'.tr,
-                  ),
+                  _buildSectionHeader(title: 'top_professionals'.tr),
                   SizedBox(height: 12.dp),
                   _buildProfessionalsStrip(c.topProfessionals, isDark),
                 ],
@@ -198,7 +194,8 @@ class HomeView extends BaseView<HomeController> {
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(6.dp),
-                      child: baseIcon(AppAssets.appLogo, size: 42.dp) ??
+                      child:
+                          baseIcon(AppAssets.appLogo, size: 42.dp) ??
                           const SizedBox.shrink(),
                     ),
                   ),
@@ -481,7 +478,8 @@ class HomeView extends BaseView<HomeController> {
   }
 
   Widget _buildPromoBanner(SingleSalonHomeController c) {
-    final coverUrl = c.salon.value?.cover ??
+    final coverUrl =
+        c.salon.value?.cover ??
         'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80';
 
     return ClipRRect(
@@ -642,10 +640,8 @@ class HomeView extends BaseView<HomeController> {
             ),
           ),
           TextButton(
-            onPressed: () => Get.toNamed(
-              AppRoutes.tracking,
-              arguments: booking.id,
-            ),
+            onPressed: () =>
+                Get.toNamed(AppRoutes.tracking, arguments: booking.id),
             child: Text('track'.tr),
           ),
         ],
@@ -1275,9 +1271,7 @@ class HomeView extends BaseView<HomeController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.vertical(
-                top: Radius.circular(7.dp),
-              ),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(7.dp)),
               child: SizedBox(
                 height: 140.dp,
                 width: double.infinity,
@@ -1299,10 +1293,7 @@ class HomeView extends BaseView<HomeController> {
                           ),
                         ),
                         SizedBox(height: 2.dp),
-                        Text(
-                          salon.address,
-                          style: textTheme.bodySmall,
-                        ),
+                        Text(salon.address, style: textTheme.bodySmall),
                       ],
                     ),
                   ),

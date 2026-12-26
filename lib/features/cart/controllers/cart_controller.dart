@@ -28,6 +28,18 @@ class CartController extends BaseController {
 
   int get totalCount => items.fold(0, (sum, item) => sum + item.quantity);
 
+  int get totalDurationMin => items.fold(
+        0,
+        (sum, item) => sum + item.service.durationMin * item.quantity,
+      );
+
+  Future<void> setOrderType(OrderType type) async {
+    if (orderType.value == type) return;
+    orderType.value = type;
+    _recomputeLocal();
+    await refreshQuote();
+  }
+
   void addService(ServiceModel service) {
     final targetSalonId = service.salonId.isNotEmpty
         ? service.salonId
@@ -82,13 +94,24 @@ class CartController extends BaseController {
     items.clear();
     cartSalonId.value = '';
     couponCode.value = null;
+    couponController.clear();
+    discount.value = 0.0;
+    _recomputeLocal();
+  }
+
+  void removeCoupon() {
+    couponCode.value = null;
+    couponController.clear();
+    discount.value = 0.0;
     _recomputeLocal();
   }
 
   Future<void> applyCoupon() async {
-    final code = couponController.text.trim();
+    final code = couponController.text.trim().toUpperCase();
     if (code.isEmpty) return;
     couponCode.value = code;
+    couponController.text = code;
+    _recomputeLocal();
     await refreshQuote();
   }
 
